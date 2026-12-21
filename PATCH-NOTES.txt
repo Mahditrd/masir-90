@@ -1,0 +1,25 @@
+Masir 90 PWA icon repair
+
+Changes:
+- Added inline SVG fallbacks for emoji_events (record/trophy) and vibration.
+- Kept the existing local Material Symbols font for all other icons.
+- Bumped the Service Worker cache from masir90-v4 to masir90-v5 so clients refresh the repaired files.
+
+No layout CSS, colors, spacing, typography definitions, activity names, schedule targets, or stored-data schema were intentionally changed.
+
+Validation performed:
+- 46 icon names referenced in the app were audited: 44 are supported by the bundled font and the other 2 now have SVG fallbacks; none remain unresolved.
+- CSS block matches the uploaded original HTML byte-for-byte.
+- All local resources referenced by index.html/fonts.css exist.
+- All 19 Service Worker precache entries exist.
+- JavaScript syntax checks passed for the page script and Service Worker.
+- Browser-based screenshot/pixel comparison was not available in this environment.
+
+
+DOIT app branding update
+- PWA manifest name and short_name changed to DOIT (launcher/install label).
+- iOS apple-mobile-web-app-title and application-name metadata changed to DOIT.
+- Browser document title changed to DOIT; visible Persian in-app content was left unchanged.
+- All launcher icons were regenerated from the user's supplied DOIT artwork: Apple 180px, Android 192px/512px, maskable 512px, and favicon 16px/32px.
+- Maskable icon uses an 80%-sized centered artwork to keep the design within the safe area.
+- Service Worker cache bumped to doit-pwa-v6 and new favicons added to precache.
